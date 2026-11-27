@@ -1,0 +1,17 @@
+.home-hero {
+  background: linear-gradient(135deg, #0b3a6a 0%, #146c94 55%, #1a936f 100%);
+}
+
+.conference-cover {
+  height: 210px;
+  object-fit: cover;
+}
+
+.conference-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.conference-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(11, 58, 106, 0.12) !important;
+}
