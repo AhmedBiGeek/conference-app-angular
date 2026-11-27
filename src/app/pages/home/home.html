@@ -1,0 +1,49 @@
+<app-organizer-list />
+
+<form class="container mb-3">
+  <!--2 way data Binding-->
+  <input type="text" name="title" class="form-control"
+         placeholder="search by title" [(ngModel)]="searchTitle">
+</form>
+<h1 class="container">{{ searchTitle }}</h1>
+<table class="table container">
+  <tr>
+    <th>id</th>
+    <th>title</th>
+    <th>date</th>
+    <th>address</th>
+    <th>Available places</th>
+    <th>Participate</th>
+  </tr>
+  <!--boucle For-->
+  @for (conference of listConferences; track conference.id) {
+    @if (conference.title == searchTitle || searchTitle == null) {
+      <tr>
+        <td>{{ conference.id }}</td>
+        <td>{{ conference.title | uppercase }}</td>
+        <td>{{ conference.date }}</td>
+        <td>{{ conference.address }}</td>
+        <td>{{ conference.nbr_Max - conference.nbr_Participation }}</td>
+        <td>
+          <!--2-Property Binding: [Property]="variable"-->
+          <!--3-Event Binding: (event)=action()-->
+          <button class="btn btn-sm btn-success"
+                  [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
+                  (click)="participate(conference)">
+            participate
+          </button>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="6">
+          Organisée par :
+          @for (organizer of conference.organizers; track organizer.id) {
+            {{ organizer.name }}{{ $last ? '' : ', ' }}
+          } @empty {
+            Aucun organisateur
+          }
+        </td>
+      </tr>
+    }
+  }
+</table>

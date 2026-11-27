@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
-import { Header } from './header/header';
-import { NavBar } from './nav-bar/nav-bar';
-import { Home } from './home/home';
-import { Footer } from './footer/footer';
+import { Home } from './pages/home/home';
+import { Header } from './shared/header/header';
+import { Footer } from './shared/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, NavBar, Home, Footer],
+  imports: [Home, Header, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrl: './app.css'
 })
-export class App {}
+export class App {
+
+}
